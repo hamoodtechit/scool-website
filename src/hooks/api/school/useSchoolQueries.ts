@@ -8,7 +8,8 @@ export const useGetSchoolProfile = (schoolId: string) => {
     queryKey: schoolKeys.profile(schoolId),
     queryFn: () => SchoolService.getProfile(schoolId),
     enabled: !!schoolId,
-    staleTime: 1000 * 60 * 60, // 1 hour (profiles rarely change)
+    // Revalidate CMS content when a page mounts or the visitor returns to the tab.
+    staleTime: 0,
   });
 };
 

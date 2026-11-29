@@ -36,7 +36,7 @@ export function ModernLeadership() {
               <p className="text-muted-foreground text-sm">School Principal</p>
             </div>
           </div>
-          <blockquote className="text-foreground/85 mt-6 text-sm sm:text-base leading-relaxed italic">
+          <blockquote className="text-foreground/85 mt-6 text-sm sm:text-base leading-relaxed italic whitespace-pre-wrap">
             “{data?.principal_message || t('about_intro')}”
           </blockquote>
         </Glass>
@@ -62,11 +62,8 @@ export function ModernLeadership() {
               <p className="text-muted-foreground text-sm">Governing Body</p>
             </div>
           </div>
-          <blockquote className="text-foreground/85 mt-6 text-sm sm:text-base leading-relaxed italic">
-            “
-            {data?.chairman_message ||
-              'Dedicated to fostering world-class academic standards, personal integrity, and lifelong learning for every student.'}
-            ”
+          <blockquote className="text-foreground/85 mt-6 text-sm sm:text-base leading-relaxed italic whitespace-pre-wrap">
+            {data?.chairman_message || t('no_items')}
           </blockquote>
         </Glass>
       </div>

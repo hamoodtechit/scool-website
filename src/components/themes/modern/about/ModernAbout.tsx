@@ -25,16 +25,14 @@ export function ModernAbout() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="bg-primary/10 rounded-2xl p-5">
               <h3 className="text-primary font-bold">{t('mission')}</h3>
-              <p className="text-muted-foreground mt-2 text-sm leading-6">
-                {data?.mission ||
-                  'Learning that builds confidence, character, and a lifelong appetite for discovery.'}
+              <p className="text-muted-foreground mt-2 text-sm leading-6 whitespace-pre-wrap">
+                {data?.mission || t('no_items')}
               </p>
             </div>
             <div className="bg-secondary/10 rounded-2xl p-5">
               <h3 className="text-secondary font-bold">{t('vision')}</h3>
-              <p className="text-muted-foreground mt-2 text-sm leading-6">
-                {data?.vision ||
-                  'A future where every learner has the tools to make a meaningful difference.'}
+              <p className="text-muted-foreground mt-2 text-sm leading-6 whitespace-pre-wrap">
+                {data?.vision || t('no_items')}
               </p>
             </div>
           </div>

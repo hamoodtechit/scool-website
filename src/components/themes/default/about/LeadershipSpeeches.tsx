@@ -1,17 +1,18 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import { useSchool } from "@/components/providers/school-provider";
 import { useGetSchoolProfile } from "@/hooks/api/school/useSchoolQueries";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Quote } from "lucide-react";
 import { extractErrorMessage } from "@/utils/error";
 import { AlertCircle } from "lucide-react";
 
 export function LeadershipSpeeches() {
+  const t = useTranslations("ModernPages");
   const { school_id } = useSchool();
   const { data: profile, isLoading, isError, error } = useGetSchoolProfile(school_id);
 
@@ -65,8 +66,8 @@ export function LeadershipSpeeches() {
                   <p className="text-primary font-medium text-lg mt-1">Principal</p>
                 </div>
                 <div className="prose dark:prose-invert max-w-none text-muted-foreground leading-relaxed pt-2">
-                  <p className="italic">
-                    "{profile?.principal_message || "Welcome to our esteemed institution. We are committed to fostering a love for learning, encouraging critical thinking, and instilling strong moral values in our students."}"
+                  <p className="italic whitespace-pre-wrap">
+                    “{profile?.principal_message || "Welcome to our esteemed institution. We are committed to fostering a love for learning, encouraging critical thinking, and instilling strong moral values in our students."}”
                   </p>
                 </div>
               </>
@@ -74,27 +75,40 @@ export function LeadershipSpeeches() {
           </div>
         </div>
 
-        {/* Chairman's Message (Mock Data for now since it's not in the API yet) */}
+        {/* Chairman's Message */}
         <div className="flex flex-col md:flex-row-reverse gap-8 items-center md:items-start bg-white p-8 rounded-2xl shadow-lg border border-primary/10">
           <div className="w-48 h-48 md:w-64 md:h-64 shrink-0 relative rounded-full md:rounded-2xl overflow-hidden border-4 border-primary/20 shadow-inner">
-            <img 
-              src="https://placehold.co/400x400/0f172a/ffffff?text=Chairman" 
-              alt="Chairman"
-              className="w-full h-full object-cover"
-            />
+            {isLoading ? (
+              <Skeleton className="w-full h-full" />
+            ) : (
+              <img
+                src={profile?.chairman_image_url || "https://placehold.co/400x400/0f172a/ffffff?text=Chairman"}
+                alt={profile?.chairman_name || "Chairman"}
+                className="w-full h-full object-cover"
+              />
+            )}
           </div>
           
           <div className="flex-1 space-y-4 relative text-center md:text-end">
             <Quote className="absolute -top-4 -end-4 w-12 h-12 text-primary/10" />
-            <div>
-              <h3 className="text-3xl font-bold text-foreground">Dr. Ahmed Hasan</h3>
-              <p className="text-primary font-medium text-lg mt-1">Chairman, Governing Body</p>
-            </div>
-            <div className="prose dark:prose-invert max-w-none text-muted-foreground leading-relaxed pt-2 ml-auto">
-              <p className="italic">
-                "Education is the most powerful weapon which you can use to change the world. Our vision is to provide world-class facilities and top-tier educators to ensure every child reaches their maximum potential."
-              </p>
-            </div>
+            {isLoading ? (
+              <div className="space-y-4">
+                <Skeleton className="h-8 w-1/3" />
+                <Skeleton className="h-32 w-full" />
+              </div>
+            ) : (
+              <>
+                <div>
+                  <h3 className="text-3xl font-bold text-foreground">{profile?.chairman_name}</h3>
+                  <p className="text-primary font-medium text-lg mt-1">Chairman, Governing Body</p>
+                </div>
+                <div className="prose dark:prose-invert max-w-none text-muted-foreground leading-relaxed pt-2 ms-auto">
+                  <p className="italic whitespace-pre-wrap">
+                    {profile?.chairman_message || t("no_items")}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </div>
 

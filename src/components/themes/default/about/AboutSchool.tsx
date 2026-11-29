@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import { useSchool } from "@/components/providers/school-provider";
 import { useGetSchoolProfile } from "@/hooks/api/school/useSchoolQueries";
 import { Section } from "@/components/ui/section";
@@ -11,6 +12,7 @@ import { extractErrorMessage } from "@/utils/error";
 import { AlertCircle } from "lucide-react";
 
 export function AboutSchool() {
+  const t = useTranslations("ModernPages");
   const { school_id } = useSchool();
   const { data: profile, isLoading, isError, error } = useGetSchoolProfile(school_id);
 
@@ -51,10 +53,10 @@ export function AboutSchool() {
                     <div className="bg-primary/10 p-2 rounded-full text-primary">
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                     </div>
-                    <h3 className="text-2xl font-bold text-primary">Our Vision</h3>
+                    <h3 className="text-2xl font-bold text-primary">{t("vision")}</h3>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed">
-                    To be a globally recognized institution that cultivates leadership, fosters innovation, and develops lifelong learners who are ready to face the challenges of the 21st century.
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                    {profile?.vision || t("no_items")}
                   </p>
                 </CardContent>
               </Card>
@@ -65,10 +67,10 @@ export function AboutSchool() {
                     <div className="bg-primary/10 p-2 rounded-full text-primary">
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 13-10.5 10.5a2.83 2.83 0 0 1-4 0l-4-4a2.83 2.83 0 0 1 0-4L14 5"/><path d="M18 14 10.5 6.5"/><path d="m15 11 3-3"/><path d="m11 15 3-3"/><path d="m7 19 3-3"/><path d="M4.5 4.5 6 6"/><path d="m11 2.5 1.5 1.5"/><path d="m21.5 11.5-1.5-1.5"/></svg>
                     </div>
-                    <h3 className="text-2xl font-bold text-primary">Our Mission</h3>
+                    <h3 className="text-2xl font-bold text-primary">{t("mission")}</h3>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed">
-                    To provide a nurturing and dynamic learning environment where students are empowered to achieve academic excellence, embrace diversity, and contribute meaningfully to society.
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                    {profile?.mission || t("no_items")}
                   </p>
                 </CardContent>
               </Card>
