@@ -14,5 +14,4 @@ according to our current applcaition, how way and what can we do and ask me if a
 
 ## problems :
 1. student due fees report page not showing data properly
-2. bulk discount not working from student > edit
-3. mission, vision and chairman info issue 
+2. bulk discount not working from student > edit 
