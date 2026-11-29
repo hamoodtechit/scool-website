@@ -39,6 +39,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">{t("quick_links")}</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/about" className="hover:text-primary transition-colors">{t("about")}</Link></li>
+              <li><Link href="/about/leadership" className="hover:text-primary transition-colors">{t("leadership_messages")}</Link></li>
               <li><Link href="/academics" className="hover:text-primary transition-colors">{t("academics")}</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">{t("contact")}</Link></li>
               <li><Link href="/events" className="hover:text-primary transition-colors">{t("calendar")}</Link></li>

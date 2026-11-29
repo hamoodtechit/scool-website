@@ -43,6 +43,7 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ThemeSwitcherButton } from '@/components/custom/ThemeSwitcherButton';
+import { AboutNavigation } from '@/components/custom/AboutNavigation';
 
 const primaryLinks = [
   ['/', 'home'],
@@ -247,6 +248,7 @@ export function Navbar() {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1">
             {primaryLinks.map(([href, key]) => {
+              if (href === '/about') return <AboutNavigation key={href} />;
               const active = pathname === href;
               return (
                 <Link
@@ -482,6 +484,7 @@ export function Navbar() {
                     </p>
                     <div className="flex flex-col gap-1">
                       {primaryLinks.map(([href, key]) => {
+                        if (href === '/about') return <AboutNavigation key={href} mobile onNavigate={mobileClose} />;
                         const active = pathname === href;
                         return (
                           <Link
@@ -820,7 +823,7 @@ export function ModernFooter() {
         </div>
         <div>
           <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">
-            {t('explore')}
+            {t('quick_links')}
           </p>
           <div className="text-muted-foreground mt-4 grid grid-cols-2 gap-2 text-sm">
             <Link
@@ -828,6 +831,12 @@ export function ModernFooter() {
               className="hover:text-primary transition-colors"
             >
               {t('about')}
+            </Link>
+            <Link
+              href="/about/leadership"
+              className="hover:text-primary transition-colors"
+            >
+              {t('leadership_messages')}
             </Link>
             <Link
               href="/academics"

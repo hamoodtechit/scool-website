@@ -25,6 +25,8 @@ Even though themes differ, all themes MUST implement standard semantic layout co
 2.  **Main Content (`<main>`)**: The dynamic content area specific to the route.
 3.  **Footer (`<footer>`)**: Important links, social media icons, copyright info, and contact details.
 
+Both themes use an **About** dropdown on desktop and an expandable **About** group on mobile, with **About Our School** (`/about`) and **Leadership Messages** (`/about/leadership`). Selecting either mobile link closes the navigation drawer. Leadership Messages is also listed under footer Quick Links, and each About page includes a **Meet Our Leadership** link. These labels are localized in English, Bangla, and Arabic.
+
 ## 3. i18n Routing Structure
 Since `next-intl` is used, the URLs will typically be prefixed with the locale (except for the default language if configured so).
 *   `/[locale]/` (e.g., `/en/` or `/bn/`)

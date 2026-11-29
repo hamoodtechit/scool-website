@@ -2,6 +2,8 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import { Button } from "@/components/ui/button";
 import { useSchool } from "@/components/providers/school-provider";
 import { useGetSchoolProfile } from "@/hooks/api/school/useSchoolQueries";
 import { Section } from "@/components/ui/section";
@@ -13,6 +15,7 @@ import { AlertCircle } from "lucide-react";
 
 export function AboutSchool() {
   const t = useTranslations("ModernPages");
+  const navigation = useTranslations("Navigation");
   const { school_id } = useSchool();
   const { data: profile, isLoading, isError, error } = useGetSchoolProfile(school_id);
 
@@ -96,6 +99,9 @@ export function AboutSchool() {
             </Card>
           </div>
         )}
+        <Button asChild className="h-auto max-w-full whitespace-normal px-6 py-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+          <Link href="/about/leadership">{navigation("meet_leadership")}</Link>
+        </Button>
       </div>
     </Section>
   );

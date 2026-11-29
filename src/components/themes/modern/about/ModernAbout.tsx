@@ -6,10 +6,12 @@ import { useTranslations } from 'next-intl';
 import { useSchool } from '@/components/providers/school-provider';
 import { useGetSchoolProfile } from '@/hooks/api/school/useSchoolQueries';
 import { PageIntro, Glass } from '../common/ModernCommon';
+import { Button } from '@/components/ui/button';
 import { MapPin, Phone, Mail, Users, ArrowUpRight } from 'lucide-react';
 
 export function ModernAbout() {
   const t = useTranslations('ModernPages');
+  const navigation = useTranslations('Navigation');
   const { school_id } = useSchool();
   const { data } = useGetSchoolProfile(school_id);
 
@@ -36,6 +38,9 @@ export function ModernAbout() {
               </p>
             </div>
           </div>
+          <Button asChild className="mt-6 h-auto max-w-full whitespace-normal rounded-xl px-5 py-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <Link href="/about/leadership">{navigation('meet_leadership')}</Link>
+          </Button>
         </Glass>
         <Glass className="from-primary/15 to-secondary/10 relative overflow-hidden bg-gradient-to-br">
           <div className="bg-primary/20 absolute -end-10 -top-10 size-40 rounded-full blur-3xl" />

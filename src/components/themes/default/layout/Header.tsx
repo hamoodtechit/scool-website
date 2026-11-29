@@ -17,6 +17,7 @@ import { Moon, Sun, Globe, Menu, Search, X, ArrowRight, FileText, Users, Calenda
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { ThemeSwitcherButton } from "@/components/custom/ThemeSwitcherButton";
+import { AboutNavigation } from "@/components/custom/AboutNavigation";
 
 export function Header() {
   const t = useTranslations("Navigation");
@@ -25,6 +26,7 @@ export function Header() {
   const school = useSchool();
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = React.useState(false);
+  const [mobileOpen, setMobileOpen] = React.useState(false);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [debouncedQuery, setDebouncedQuery] = React.useState("");
   
@@ -98,7 +100,9 @@ export function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-          {navLinks.map((link) => (
+          {navLinks.map((link) => link.href === "/about" ? (
+            <AboutNavigation key={link.href} />
+          ) : (
             <Link 
               key={link.href} 
               href={link.href}
@@ -182,7 +186,7 @@ export function Header() {
           </Button>
 
           {/* Mobile Menu */}
-          <Sheet>
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
                 <Menu className="h-5 w-5" />
@@ -202,10 +206,13 @@ export function Header() {
                 <span className="font-bold text-base truncate">{schoolName}</span>
               </div>
               <nav className="flex flex-col gap-4 mt-6">
-                {navLinks.map((link) => (
+                {navLinks.map((link) => link.href === "/about" ? (
+                  <AboutNavigation key={link.href} mobile onNavigate={() => setMobileOpen(false)} />
+                ) : (
                   <Link 
                     key={link.href} 
                     href={link.href}
+                    onClick={() => setMobileOpen(false)}
                     className="block px-2 py-1 text-lg transition-colors hover:text-primary"
                   >
                     {link.label}
@@ -218,6 +225,7 @@ export function Header() {
                       <Link 
                         key={page.id}
                         href={`/pages/${page.slug}`}
+                        onClick={() => setMobileOpen(false)}
                         className="block px-2 py-1 text-lg transition-colors hover:text-primary text-muted-foreground"
                       >
                         {page.title}
