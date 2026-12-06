@@ -13,6 +13,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 **CRITICAL: You must follow these rules for every prompt in this project.**
 
 ## Master prompt source of truth
+
+After each application task, append a task-management-ready entry to `../backend/docs/daily-work-log.md` with the date, task, changes, validation and deployment status. Preserve existing entries.
+
 Before making code changes, read `docs/ai_guidelines.md` and the relevant files in `docs/`. Treat the `master prompt` section in `docs/ai_guidelines.md` as the project-level instruction set. Use `docs/04_api_contracts.md`, `docs/05_sitemap_and_layout.md`, and `docs/07_design_prompts.md` when implementing APIs, routes, or theme UI. Keep these documents synchronized when the architecture changes. the current AGENTS.md file is also a mini master prompt file you can consider as master prompt.
 
 ## 1. 🏛️ Architecture & Data Flow
