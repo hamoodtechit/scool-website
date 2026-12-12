@@ -84,6 +84,8 @@ export const SchoolProfileSchema = z.object({
   email: z.string().optional(),
   latitude: z.string().optional(),
   longitude: z.string().optional(),
+  developedBy: z.string().optional(),
+  developerUrl: z.string().optional(),
   banners: z.array(BannerSchema).optional(),
 });
 export type SchoolProfile = z.infer<typeof SchoolProfileSchema>;

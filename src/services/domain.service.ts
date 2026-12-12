@@ -4,6 +4,8 @@ export interface Branding {
   logo_url?: string;
   primary_color: string;
   secondary_color: string;
+  developed_by?: string;
+  developer_url?: string;
 }
 
 export interface DomainResolution {

@@ -10,6 +10,7 @@ import {
   useGlobalSearch,
 } from '@/hooks/api/school/useSchoolQueries';
 import { useTheme } from 'next-themes';
+import { DeveloperAttribution } from '@/components/custom/DeveloperAttribution';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
@@ -898,17 +899,7 @@ export function ModernFooter() {
           © {new Date().getFullYear()} {schoolName}.{' '}
           {modern('footer_note')}
         </p>
-        <p>
-          Developed by{' '}
-          <a
-            href="https://hamoodtech.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-foreground hover:text-primary transition-colors underline-offset-4 hover:underline"
-          >
-            Hamoodtech
-          </a>
-        </p>
+        <DeveloperAttribution />
       </div>
     </footer>
   );

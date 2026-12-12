@@ -3,6 +3,14 @@ import { SchoolService } from "@/services/school.service";
 import { schoolKeys } from "./school.keys";
 import type { AdmissionSubmissionData, ContactSubmissionData } from "@/types/school.types";
 
+export const useGetPublicSettings = () => {
+  return useQuery({
+    queryKey: schoolKeys.publicSettings(),
+    queryFn: () => SchoolService.getPublicSettings(),
+    staleTime: 0,
+  });
+};
+
 export const useGetSchoolProfile = (schoolId: string) => {
   return useQuery({
     queryKey: schoolKeys.profile(schoolId),

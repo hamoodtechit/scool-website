@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useSchool } from "@/components/providers/school-provider";
 import { useGetSchoolProfile } from "@/hooks/api/school/useSchoolQueries";
+import { DeveloperAttribution } from "@/components/custom/DeveloperAttribution";
 
 export function Footer() {
   const t = useTranslations("Navigation");
@@ -69,17 +70,7 @@ export function Footer() {
         
         <div className="mt-12 pt-8 border-t border-border/40 text-center text-sm text-muted-foreground flex flex-col md:flex-row justify-between items-center gap-4">
           <p>© {new Date().getFullYear()} {schoolName}. All rights reserved.</p>
-          <p className="mt-4 md:mt-0">
-            Developed by{" "}
-            <a
-              href="https://hamoodtech.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-foreground hover:text-primary transition-colors underline-offset-4 hover:underline"
-            >
-              Hamoodtech
-            </a>
-          </p>
+          <DeveloperAttribution className="mt-4 md:mt-0" />
         </div>
       </div>
     </footer>

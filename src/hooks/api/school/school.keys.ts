@@ -1,5 +1,6 @@
 export const schoolKeys = {
   all: ["school"] as const,
+  publicSettings: () => [...schoolKeys.all, "public-settings"] as const,
   profile: (schoolId: string) => [...schoolKeys.all, "profile", schoolId] as const,
   banners: (schoolId: string) => [...schoolKeys.all, "banners", schoolId] as const,
   notices: (schoolId: string, limit: number) => [...schoolKeys.all, "notices", schoolId, limit] as const,

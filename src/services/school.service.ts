@@ -57,11 +57,23 @@ export const SchoolService = {
         email: data.email || "",
         latitude: data.latitude || "",
         longitude: data.longitude || "",
+        developedBy: data.developedBy,
+        developerUrl: data.developerUrl,
         banners,
       };
     } catch (error) {
       console.error("Failed to fetch profile", error);
       return { id: schoolId, name: "School", history: "", principal_name: "", principal_message: "" } as SchoolProfile;
+    }
+  },
+
+  getPublicSettings: async (): Promise<Array<{ key: string; value: string }>> => {
+    try {
+      const response = await api.get("/settings/public");
+      const raw = response.data?.data ?? response.data;
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
     }
   },
 
